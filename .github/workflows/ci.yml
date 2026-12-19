@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check README links
+        run: |
+          python3 - <<'PY'
+          import re
+          import subprocess
+          import sys
+
+          text = open('README.md', encoding='utf-8').read()
+          urls = []
+          for url in re.findall(r'\((https?://[^)]+)\)', text):
+              if url not in urls:
+                  urls.append(url)
+
+          failed = []
+          for url in urls:
+              result = subprocess.run(
+                  ['curl', '-sS', '-L', '-o', '/dev/null', '-w', '%{http_code}', '--max-time', '30', '--retry', '2', url],
+                  capture_output=True,
+                  text=True,
+              )
+              code = result.stdout.strip()
+              print(code, url)
+              if code != '200':
+                  failed.append((url, code))
+
+          if failed:
+              print('Broken links:', failed)
+              sys.exit(1)
+          print(f'All {len(urls)} links returned 200')
+          PY

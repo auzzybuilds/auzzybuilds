@@ -25,6 +25,8 @@ Each system has automated tests, CI, Docker or one-command setup, a design note 
 - **[Ai Chat Service](https://github.com/auzzybuilds/Ai)** — FastAPI chat API with JSON and SSE streaming, multi-turn history, web UI and CLI. Runs in mock mode without a key. [Static demo](https://auzzybuilds.github.io/Ai/).
 - **[Jarvis](https://github.com/auzzybuilds/Agent)** — TypeScript multi-agent orchestrator with REST and WebSocket APIs plus an Expo React Native client; runs end to end in mock mode.
 - **[Omnqor Technologies](https://github.com/auzzybuilds/omnqor-technologies)** — Next.js 16 + TypeScript company site with a Three.js hero, contact form, signed admin area and Supabase migrations. 15 Vitest tests.
+- **[SkillGuard](https://github.com/auzzybuilds/skillguard)** — Registry, verifier, trust scanner and sandboxed runner for AI agent skills in Go: ed25519 signing, prompt-injection and hidden-text scanning, policy checks, Linux namespace sandbox and an embedded dashboard. 155 tests · CI passes.
+- **[Catalogd](https://github.com/auzzybuilds/catalogd)** — Self-hosted data and AI asset catalog in one Go binary: versioned assets, column-level SQL lineage, ranked search, RBAC grants, quality checks and an embedded dashboard. 120 tests · MIT · CI passes.
 
 ## Data & ML
 
